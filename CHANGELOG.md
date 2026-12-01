@@ -8,7 +8,7 @@
   - `int_sap__purchasing_document_overview` now makes credit postings (`shkzg = 'H'`) negative in the received and invoiced quantities and values.
   - `int_sap__material`, `int_sap__material_type`, `int_sap__purchasing_document_type`, and `int_sap__sales_document_rejection_reason` now return English descriptions (`spras = 'E'`).
   - `int_sap__purchasing_document_category` and `int_sap__purchasing_document_status` now return English descriptions (`ddlanguage = 'E'`) and match the `BSTYP` and `STATV` domains.
-  - `int_sap__0fi_gl_10_unpivot` now matches debit and credit indicators (`drcrk`) in either case.
+  - `int_sap__0fi_gl_10_unpivot` now matches debit and credit indicators (`drcrk`) in either case. It also matches the unpivoted column name (`fieldtype`) in either case, because Snowflake returns unquoted column names in uppercase. This keeps `currency_type`, `fiscal_period`, and the debit, credit, balance, and turnover amounts correct on all destinations.
 
 ## Contributors
 - [@porkedchop](https://github.com/porkedchop) ([PR #63](https://github.com/fivetran/dbt_sap/pull/63)) — Bishop Kammeraad: Reported and fixed the lowercase SAP code comparisons.
