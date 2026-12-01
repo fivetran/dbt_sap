@@ -1,4 +1,5 @@
 version: 0.11.1
+pr_number: 67
 bug_fixes:
 - title: Case-insensitive SAP code comparisons
   description: SAP stores code fields in uppercase, but several models compared them
