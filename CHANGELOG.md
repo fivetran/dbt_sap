@@ -1,3 +1,18 @@
+# dbt_sap v0.11.1
+
+[PR #67](https://github.com/fivetran/dbt_sap/pull/67) includes the following updates:
+
+## Bug Fix
+- **Case-insensitive SAP code comparisons**: SAP stores code fields in uppercase, but several models compared them to lowercase values, so the filters never matched. These comparisons now wrap the field in `upper()` and compare to uppercase values, so they match either case.
+  - `sap__fact_sales_order` is no longer empty. It now includes sales orders (`vbtyp = 'C'`) and returns (`vbtyp = 'H'`), and returns have negative `order_quantity` and `net_value`.
+  - `int_sap__purchasing_document_overview` now makes credit postings (`shkzg = 'H'`) negative in the received and invoiced quantities and values.
+  - `int_sap__material`, `int_sap__material_type`, `int_sap__purchasing_document_type`, and `int_sap__sales_document_rejection_reason` now return English descriptions (`spras = 'E'`).
+  - `int_sap__purchasing_document_category` and `int_sap__purchasing_document_status` now return English descriptions (`ddlanguage = 'E'`) and match the `BSTYP` and `STATV` domains.
+  - `int_sap__0fi_gl_10_unpivot` now matches debit and credit indicators (`drcrk`) in either case.
+
+## Contributors
+- [@porkedchop](https://github.com/porkedchop) ([PR #63](https://github.com/fivetran/dbt_sap/pull/63)) — Bishop Kammeraad: Reported and fixed the lowercase SAP code comparisons.
+
 # dbt_sap v0.11.0
 
 [PR #65](https://github.com/fivetran/dbt_sap/pull/65) includes the following updates:
