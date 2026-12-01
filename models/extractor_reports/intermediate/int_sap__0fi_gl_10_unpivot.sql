@@ -231,23 +231,23 @@ final as (
 		rassc, 
 		psegment, 
 		faglflext_timestamp, 
-		case when left(fieldtype,1) = 't' then '00'	   
-			when left(fieldtype,1) = 'h' then '10'
-			when left(fieldtype,1) = 'k' then '20' 
-			when left(fieldtype,1) = 'o' then '40' 
+		case when lower(left(fieldtype,1)) = 't' then '00'
+			when lower(left(fieldtype,1)) = 'h' then '10'
+			when lower(left(fieldtype,1)) = 'k' then '20'
+			when lower(left(fieldtype,1)) = 'o' then '40'
 			end as currency_type,
-		'0' || case when right(fieldtype, 2) = 'vt' then '00' else right(fieldtype, 2) end|| '.' || ryear as fiscal_period, 
-		case when upper(drcrk) = 'S' and substring(fieldtype,3,1) = 'l' then value 
-			else 0 
+		'0' || case when lower(right(fieldtype, 2)) = 'vt' then '00' else right(fieldtype, 2) end|| '.' || ryear as fiscal_period,
+		case when upper(drcrk) = 'S' and lower(substring(fieldtype,3,1)) = 'l' then value
+			else 0
 			end as debit_amount,
-		case when upper(drcrk) = 'H' and substring(fieldtype,3,1) = 'l' then value 
-			else 0 
+		case when upper(drcrk) = 'H' and lower(substring(fieldtype,3,1)) = 'l' then value
+			else 0
 			end as credit_amount,
-		case when substring(fieldtype,3,1) = 'm' then value 
-			else 0 
+		case when lower(substring(fieldtype,3,1)) = 'm' then value
+			else 0
 			end as accumulated_balance,
-		case when substring(fieldtype,3,1) = 'l' then value 
-			else 0 
+		case when lower(substring(fieldtype,3,1)) = 'l' then value
+			else 0
 			end as turnover
     from sums
 	{% if target.type == 'databricks' %}

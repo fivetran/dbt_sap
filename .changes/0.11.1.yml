@@ -18,7 +18,10 @@ bug_fixes:
     now return English descriptions (`ddlanguage = ''E''`) and match the `BSTYP` and
     `STATV` domains.'
   - '`int_sap__0fi_gl_10_unpivot` now matches debit and credit indicators (`drcrk`)
-    in either case.'
+    in either case. It also matches the unpivoted column name (`fieldtype`) in either
+    case, because Snowflake returns unquoted column names in uppercase. This keeps
+    `currency_type`, `fiscal_period`, and the debit, credit, balance, and turnover
+    amounts correct on all destinations.'
 contributors:
 - name: Bishop Kammeraad
   github_handle: porkedchop
