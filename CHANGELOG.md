@@ -1,3 +1,19 @@
+# dbt_sap v0.11.1
+
+[PR #67](https://github.com/fivetran/dbt_sap/pull/67) includes the following updates:
+
+## Bug Fix
+- **Case-insensitive SAP code comparisons**: SAP stores code fields in uppercase, but several models compared them to lowercase values, so the filters never matched. These comparisons now ignore case, which fixes the following end models.
+  - `sap__fact_sales_order` is no longer empty. It now includes sales orders (`vbtyp = 'C'`) and returns (`vbtyp = 'H'`), and returns have negative `order_quantity` and `net_value`.
+  - `sap__fact_purchasing_order` now subtracts credit postings (`shkzg = 'H'`), such as goods receipt reversals, from `purchasing_delivered_quantity`, `purchase_delivered_amount`, and `purchase_invoiced_amount`. The open, closed, and late metrics built from these columns now reflect the reversals too.
+  - `sap__dim_material` now populates `material_description` and `material_type_description` with English descriptions (`spras = 'E'`).
+  - `sap__dim_purchasing_order` now populates `purchasing_document_type_text`, `purchasing_document_category_txt`, and `purchasing_document_status_txt` with English descriptions.
+  - `sap__dim_rejection_reason` now populates `rejection_reason_description` with English descriptions (`spras = 'E'`).
+  - `sap__0fi_gl_10` now splits `debit_amount` and `credit_amount` correctly when the debit/credit indicator (`drcrk`) is uppercase. On Snowflake, it also returns correct `currency_type`, `fiscal_period`, `debit_amount`, `credit_amount`, `accumulated_balance`, and `turnover` values, because Snowflake returns unpivoted column names in uppercase.
+
+## Contributors
+- [@porkedchop](https://github.com/porkedchop) ([PR #63](https://github.com/fivetran/dbt_sap/pull/63)) — Bishop Kammeraad: Reported and fixed the lowercase SAP code comparisons.
+
 # dbt_sap v0.11.0
 
 [PR #65](https://github.com/fivetran/dbt_sap/pull/65) includes the following updates:
