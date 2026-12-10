@@ -9,6 +9,7 @@
     {"name": "_cwm_menge", "datatype": dbt.type_numeric()},
     {"name": "_cwm_stock_qty", "datatype": dbt.type_numeric()},
     {"name": "_dataaging", "datatype": "date"},
+    {"name": "_fivetran_active", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_deleted", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_sap_archived", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_synced", "datatype": dbt.type_timestamp()},

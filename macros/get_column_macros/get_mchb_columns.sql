@@ -13,6 +13,7 @@
     {"name": "_cwm_cvmre", "datatype": dbt.type_numeric()},
     {"name": "_cwm_cvmsp", "datatype": dbt.type_numeric()},
     {"name": "_cwm_cvmum", "datatype": dbt.type_numeric()},
+    {"name": "_fivetran_active", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_deleted", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_sap_archived", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_synced", "datatype": dbt.type_timestamp()},

@@ -4,6 +4,7 @@
     {"name": "_cwm_bwesb", "datatype": dbt.type_numeric()},
     {"name": "_cwm_trame", "datatype": dbt.type_numeric()},
     {"name": "_cwm_umlmc", "datatype": dbt.type_numeric()},
+    {"name": "_fivetran_active", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_deleted", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_sap_archived", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_synced", "datatype": dbt.type_timestamp()},

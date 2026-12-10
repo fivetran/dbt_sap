@@ -28,6 +28,7 @@ final as (
         cast(bemeh as {{ dbt.type_string() }}) as bemeh
     from fields
     where not coalesce(_fivetran_deleted, false)
+      and coalesce(_fivetran_active, true)
 )
 
 select *

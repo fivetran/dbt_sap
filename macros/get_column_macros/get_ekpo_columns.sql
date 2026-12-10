@@ -381,6 +381,7 @@
     {"name": "xoblr", "datatype": dbt.type_string()},
     {"name": "zgtyp", "datatype": dbt.type_string()},
     {"name": "zwert", "datatype": dbt.type_numeric()},
+    {"name": "_fivetran_active", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_deleted", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_rowid", "datatype": dbt.type_numeric()},
     {"name": "_fivetran_synced", "datatype": dbt.type_timestamp()},

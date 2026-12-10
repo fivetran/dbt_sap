@@ -1,6 +1,7 @@
 {% macro get_kna1_columns() %}
 
 {% set columns = [
+    {"name": "_fivetran_active", "datatype": "boolean"},
     {"name": "_fivetran_deleted", "datatype": "boolean"},
     {"name": "_fivetran_rowid", "datatype": dbt.type_numeric()},
     {"name": "_fivetran_sap_archived", "datatype": dbt.type_timestamp()},

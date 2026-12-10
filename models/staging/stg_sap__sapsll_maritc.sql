@@ -28,6 +28,7 @@ final as (
         cast(ccngn as {{ dbt.type_string() }}) as ccngn
     from fields
     where not coalesce(_fivetran_deleted, false)
+      and coalesce(_fivetran_active, true)
 )
 
 select *
