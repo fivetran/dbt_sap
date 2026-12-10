@@ -1,4 +1,5 @@
 version: 0.12.0
+pr_number: 69
 bug_fixes:
 - title: History mode support
   description: Staging models now read only the active version of each record, so
