@@ -8,7 +8,7 @@ Every staging model used to filter on `_fivetran_deleted` alone. On a history-mo
 
 Staging models now also filter on `coalesce(_fivetran_active, true)`. A table is only ever in one sync mode, so the column from the other mode is missing and coalesces to a pass. Soft-delete output is unchanged.
 
-We chose to keep only the active version rather than model SAP history. Returning history would mean rebuilding the compatibility views as point-in-time queries, with as-of joins across tables whose validity windows move independently. The `marc` view alone joins seven tables that way. That is a far larger change than this fix, and it would alter the shape of every public model.
+We chose to keep only the active version rather than model SAP history. Returning history would mean rebuilding the compatibility views as point-in-time queries, with as-of joins across tables whose validity windows move independently.
 
 If you want historical SAP data, build it from the raw connector tables. If that is something you need from this package, please open an issue on our [package issue page](https://github.com/fivetran/dbt_sap/issues).
 

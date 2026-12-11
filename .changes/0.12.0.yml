@@ -1,20 +1,9 @@
 version: 0.12.0
 pr_number: 69
 bug_fixes:
-- title: History mode support
-  description: Staging models now read only the active version of each record, so
-    source tables synced in [history mode](https://fivetran.com/docs/core-concepts/sync-modes/history-mode)
-    no longer produce duplicate rows. History mode writes a new row for every version
-    of a record and deletes the `_fivetran_deleted` column, which the staging filter
-    relied on. Every historical version therefore reached the compatibility views,
-    row counts ran above the SAP source, and the staging uniqueness tests failed.
-  details:
-  - Each staging model now also filters on `coalesce(_fivetran_active, true)`, and
-    each `get_<table>_columns()` macro declares `_fivetran_active`. A table is only
-    ever in one sync mode, so the column from the other mode is missing and coalesces
-    to a pass.
-  - If you do not use history mode, your output does not change.
-  - This package reads the current state of your SAP data. It does not model your
-    history. See the [DECISIONLOG](https://github.com/fivetran/dbt_sap/blob/main/DECISIONLOG.md)
-    for why.
-date: '2026-12-10'
+  - title: Data output change
+    description: Fixes duplicate rows in every staging model and compatibility view when a source table syncs in history mode. Staging models now return only the active version of each record, so your row counts match your SAP source and the staging uniqueness tests pass.
+    details:
+      - History mode writes a new row for every version of a record and removes the `_fivetran_deleted` column that the staging models filtered on, so every historical version reached the compatibility views.
+      - Staging models now also filter on `coalesce(_fivetran_active, true)`. Your output does not change if you do not use history mode.
+      - This package returns the current state of your SAP data. It does not model your history. See the [DECISIONLOG](https://github.com/fivetran/dbt_sap/blob/main/DECISIONLOG.md#history-mode-collapses-to-the-active-record-version) for why.
