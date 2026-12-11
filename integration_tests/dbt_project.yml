@@ -1,5 +1,5 @@
 name: 'sap_integration_tests'
-version: '0.11.1'
+version: '0.12.0'
 
 profile: 'integration_tests'
 config-version: 2
@@ -83,6 +83,7 @@ seeds:
     show: False
   sap_integration_tests:
     +column_types:
+      _fivetran_active: boolean
       _fivetran_deleted: boolean
       _fivetran_synced: timestamp
     sap_acdoca_data:

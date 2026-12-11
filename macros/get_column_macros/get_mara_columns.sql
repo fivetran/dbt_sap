@@ -8,6 +8,7 @@
     {"name": "_dsd_sl_toltyp", "datatype": dbt.type_string(), "alias": "_dsd_sl_toltyp", "quote": true},
     {"name": "_dsd_sv_cnt_grp", "datatype": dbt.type_string(), "alias": "_dsd_sv_cnt_grp", "quote": true},
     {"name": "_dsd_vc_group", "datatype": dbt.type_string(), "alias": "_dsd_vc_group", "quote": true},
+    {"name": "_fivetran_active", "datatype": "boolean"},
     {"name": "_fivetran_deleted", "datatype": "boolean"},
     {"name": "_fivetran_rowid", "datatype": dbt.type_numeric()},
     {"name": "_fivetran_sap_archived", "datatype": dbt.type_string()},

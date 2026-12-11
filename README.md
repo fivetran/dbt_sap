@@ -98,6 +98,11 @@ To use this dbt package, you must have the following:
    - [SAP ERP on HANA](https://fivetran.com/docs/databases/sap-erp/sap-erp-hana)
 - A **BigQuery**, **Snowflake**, **Redshift**, **PostgreSQL**, **Databricks** destination.
 
+### History mode support
+You can sync your SAP source tables in [history mode](https://fivetran.com/docs/core-concepts/sync-modes/history-mode). This package reads only the active version of each record, so your models return the current state of your SAP data and your row counts match your source.
+
+This package does not model your history. It gives you no point-in-time queries, no as-of joins, and no change timeline. Your history stays in the raw connector tables, where you can build on it if you choose.
+
 ## How do I use the dbt package?
 You can either add this dbt package in the Fivetran dashboard or import it into your dbt project:
 

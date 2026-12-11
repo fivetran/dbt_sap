@@ -332,6 +332,7 @@ final as (
         xmcng
     from fields
     where not coalesce(_fivetran_deleted, false)
+      and coalesce(_fivetran_active, true)
 )
 
 select *

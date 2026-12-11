@@ -2,6 +2,7 @@
 
 {% set columns = [
     {"name": "_dataaging", "datatype": "date"},
+    {"name": "_fivetran_active", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_deleted", "datatype": dbt.type_boolean()},
     {"name": "_fivetran_synced", "datatype": dbt.type_timestamp()},
     {"name": "accas", "datatype": dbt.type_string()},

@@ -286,6 +286,7 @@ final as (
         cast(header_counter as {{ dbt.type_numeric() }}) as header_counter
     from fields
     where not coalesce(_fivetran_deleted, false)
+      and coalesce(_fivetran_active, true)
 )
 
 select *

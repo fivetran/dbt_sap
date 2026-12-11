@@ -26,6 +26,7 @@ final as (
         cast(stcts as {{ dbt.type_string() }}) as stcts
     from fields
     where not coalesce(_fivetran_deleted, false)
+      and coalesce(_fivetran_active, true)
 )
 
 select *

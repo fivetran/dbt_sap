@@ -1,6 +1,7 @@
 {% macro get_faat_plan_values_columns() %}
 
 {% set columns = [
+    {"name": "_fivetran_active", "datatype": "boolean"},
     {"name": "_fivetran_deleted", "datatype": "boolean"},
     {"name": "_fivetran_synced", "datatype": dbt.type_timestamp()},
     {"name": "aafag", "datatype": dbt.type_numeric()},

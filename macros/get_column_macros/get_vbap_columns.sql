@@ -5,6 +5,7 @@
     {"name": "_accgo_tx_p", "datatype": dbt.type_string()},
     {"name": "_bev1_srfund", "datatype": dbt.type_string()},
     {"name": "_dataaging", "datatype": dbt.type_string()},
+    {"name": "_fivetran_active", "datatype": "boolean"},
     {"name": "_fivetran_deleted", "datatype": "boolean"},
     {"name": "_fivetran_sap_archived", "datatype": dbt.type_string()},
     {"name": "_fivetran_synced", "datatype": dbt.type_timestamp()},

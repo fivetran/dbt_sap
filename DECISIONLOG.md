@@ -1,5 +1,17 @@
 # Decision Log
 
+## History mode collapses to the active record version
+
+Fivetran [history mode](https://fivetran.com/docs/core-concepts/sync-modes/history-mode) writes a new row for every version of a record, marks the current one `_fivetran_active = true`, and deletes the `_fivetran_deleted` column when a table converts.
+
+Every staging model used to filter on `_fivetran_deleted` alone. On a history-mode table that column is gone, `fill_staging_columns` supplies it as null, and the filter passed every row. All historical versions reached the compatibility views, so row counts ran above the SAP source and the staging uniqueness tests failed.
+
+Staging models now also filter on `coalesce(_fivetran_active, true)`. A table is only ever in one sync mode, so the column from the other mode is missing and coalesces to a pass. Soft-delete output is unchanged.
+
+We chose to keep only the active version rather than model SAP history. Returning history would mean rebuilding the compatibility views as point-in-time queries, with as-of joins across tables whose validity windows move independently.
+
+If you want historical SAP data, build it from the raw connector tables. If that is something you need from this package, please open an issue on our [package issue page](https://github.com/fivetran/dbt_sap/issues).
+
 ## The `hist_tax_factor` columns may come back empty
 
 SAP stores `hist_tax_factor`, `hist_tax_factor1`, `hist_tax_factor2`, and `hist_tax_factor3` as raw bytes, and the `bsad`, `bsak`, `bsid`, and `bsik` compatibility views convert those bytes to text. Some warehouses allow that conversion only when the bytes spell valid text. These bytes often do not, and a single bad row fails the whole query, which made the views impossible to read.
