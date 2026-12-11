@@ -6,4 +6,4 @@ bug_fixes:
     details:
       - History mode writes a new row for every version of a record and removes the `_fivetran_deleted` column that the staging models filtered on, so every historical version reached the compatibility views.
       - Staging models now also filter on `coalesce(_fivetran_active, true)`. Your output does not change if you do not use history mode.
-      - This package returns the current state of your SAP data. It does not model your history. See the [DECISIONLOG](https://github.com/fivetran/dbt_sap/blob/main/DECISIONLOG.md#history-mode-collapses-to-the-active-record-version) for why.
+      - This package returns the current state of your SAP data. It does not model your history. See the [DECISIONLOG](https://github.com/fivetran/dbt_sap/blob/main/DECISIONLOG.md#history-mode-collapses-to-the-active-record-version) for details.
